@@ -1,0 +1,125 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #9acd32;
+    color: #1f2937;
+    font-family: system-ui, sans-serif;
+}
+
+main {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 1rem;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 4rem);
+}
+
+.name-form {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+input {
+    box-sizing: border-box;
+    width: min(18rem, 55vw);
+    padding: 0.75rem;
+    border: 2px solid #1f2937;
+    border-radius: 0.5rem;
+    font: inherit;
+    font-size: 1.125rem;
+}
+
+button {
+    padding: 0.75rem 2rem;
+    border: 2px solid #1f2937;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: #1f2937;
+    font: inherit;
+    font-size: 1.125rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f3f6fb;
+}
+
+button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+.countdown {
+    min-height: 1.5em;
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.hand-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.round-result {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.round-result p {
+    margin: 0;
+}
+
+.round-outcome {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.error-message {
+    color: #b91c1c;
+    font-weight: 700;
+}
+
+.ranking-table-container {
+    width: min(100%, 36rem);
+    overflow-x: auto;
+}
+
+.ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.ranking-table th,
+.ranking-table td {
+    padding: 0.75rem 1rem;
+    border: 2px solid #1f2937;
+}
+
+.ranking-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.thank-you-message {
+    line-height: 1.5;
+}

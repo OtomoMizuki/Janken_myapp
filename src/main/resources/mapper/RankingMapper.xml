@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.janken.mapper.RankingMapper">
+    <insert id="insert">
+        INSERT INTO janken_ranking (player_name, win_streak)
+        VALUES (#{playerName}, #{winStreak})
+    </insert>
+
+    <select id="findAll" resultType="com.example.janken.model.RankingRecord">
+        SELECT id, player_name, win_streak
+        FROM janken_ranking
+    </select>
+</mapper>

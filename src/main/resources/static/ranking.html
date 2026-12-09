@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ランキング</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main>
+    <h1>ランキング</h1>
+    <p id="ranking-status" role="status" aria-live="polite">ランキングを読み込み中です。</p>
+    <div class="ranking-table-container">
+        <table id="ranking-table" class="ranking-table" hidden>
+            <thead>
+            <tr>
+                <th scope="col">順位</th>
+                <th scope="col">名前</th>
+                <th scope="col">連勝数</th>
+            </tr>
+            </thead>
+            <tbody id="ranking-body"></tbody>
+        </table>
+    </div>
+    <p id="ranking-action-error" class="error-message" role="alert" hidden></p>
+    <div class="ranking-actions">
+        <button id="replay-button" type="button">もう一度</button>
+        <button id="end-button" type="button">終了する</button>
+    </div>
+</main>
+<script src="/js/app.js?v=20261204-2" defer></script>
+</body>
+</html>

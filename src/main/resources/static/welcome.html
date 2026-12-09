@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ようこそ！</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main>
+    <h1 id="welcome-message"></h1>
+    <p id="countdown" class="countdown" aria-live="polite"></p>
+    <button id="start-game-button" type="button">開始</button>
+</main>
+<script>
+const searchParams = new URLSearchParams(window.location.search);
+const playerName = searchParams.get("name") || searchParams.get("playerName");
+const welcomeMessage = document.querySelector("#welcome-message");
+const startButton = document.querySelector("#start-game-button");
+
+if (!playerName) {
+    window.location.replace("/name.html");
+} else {
+    welcomeMessage.textContent = `ようこそ${playerName}さん`;
+    if (!searchParams.has("name")) {
+        window.history.replaceState(null, "", `/welcome.html?name=${encodeURIComponent(playerName)}`);
+    }
+
+    startButton.addEventListener("click", (event) => {
+        event.stopImmediatePropagation();
+        startButton.disabled = true;
+        let remainingSeconds = 3;
+        const countdown = document.querySelector("#countdown");
+        countdown.textContent = String(remainingSeconds);
+
+        const timer = window.setInterval(() => {
+            remainingSeconds -= 1;
+            if (remainingSeconds === 0) {
+                window.clearInterval(timer);
+                window.location.assign(`/game.html?name=${encodeURIComponent(playerName)}`);
+                return;
+            }
+            countdown.textContent = String(remainingSeconds);
+        }, 1000);
+    });
+}
+</script>
+<script src="/js/app.js?v=20261204-2" defer></script>
+</body>
+</html>
